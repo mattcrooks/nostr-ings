@@ -34,3 +34,5 @@ jobs:
 
       - name: Build
         run: npm run build
+      - name: Add 404 fallback
+        run: cp dist/index.html dist/404.html || echo "No dist/index.html yet"

@@ -44,6 +44,14 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: npm run build
 
+      - name: Add 404 fallback
+        run: cp dist/index.html dist/404.html
+
+      - name: Lighthouse CI
+        run: |
+          npm install -g @lhci/cli@0.13.x
+          lhci autorun --config=./lighthouserc.json || echo "Lighthouse assertions failed (non-blocking)"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
